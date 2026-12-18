@@ -1,0 +1,60 @@
+schema_version: 1
+
+context:
+  version: "1.0.8"
+
+package:
+  name: simpleeval
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/s/simpleeval/simpleeval-${{ version }}.tar.gz
+  sha256: b417f869c11f2de034eb919820a825f35d12ce99f63a43971947ce73679eb9ba
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - simpleeval
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+      interpreter: python
+      content: |
+        from simpleeval import simple_eval
+
+        assert simple_eval("21 + 21") == 42
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/danthedeckie/simpleeval
+  repository: https://github.com/danthedeckie/simpleeval
+  documentation: https://github.com/danthedeckie/simpleeval/blob/main/README.rst
+  license: MIT
+  license_file: LICENCE
+  summary: A simple evaluator for single expressions
+  description: |
+    A single-file Python library for adding formula and expression evaluation
+    without exposing Python's full eval() functionality.
+
+extra:
+  recipe-maintainers:
+    - mtekman
+    - bgruening
+    - dbast
